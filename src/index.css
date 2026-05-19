@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'GT Standard Extended';
+  src: url('./assets/brand/GT-Standard-L-Extended-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('./assets/brand/Inter-Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('./assets/brand/Inter-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('./assets/brand/Inter-SemiBold.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('./assets/brand/Inter-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+:root {
+  --dxc-canvas: #f6f3f0;
+  --dxc-white: #ffffff;
+  --dxc-midnight-blue: #0e1020;
+  --dxc-royal: #004aac;
+  --dxc-red: #d14600;
+  --dxc-gold: #ffae41;
+  --dxc-true-blue: #4995ff;
+
+  --brand-bg: #0e1020;
+  --brand-surface: #151c2e;
+  --brand-surface-soft: #1f2942;
+  --brand-border: #314164;
+  --brand-text: #edf2ff;
+  --brand-muted: #9aa8cb;
+  --brand-blue: #004aac;
+  --brand-orange: #ffae41;
+  --brand-peach: #4995ff;
+}
+
+[data-theme="dark"] {
+  --dxc-canvas: #1a1a1a;
+  --dxc-white: #ffffff;
+  --dxc-midnight-blue: #0e1020;
+  --dxc-royal: #004aac;
+  --dxc-red: #ff6b6b;
+  --dxc-gold: #ffa94d;
+  --dxc-true-blue: #4995ff;
+
+  --brand-bg: #0f0f0f;
+  --brand-surface: #1a1a1a;
+  --brand-surface-soft: #252525;
+  --brand-border: #333333;
+  --brand-text: #e8e8e8;
+  --brand-muted: #808080;
+  --brand-blue: #4995ff;
+  --brand-orange: #ff8a5a;
+  --brand-peach: #5a9eff;
+}
+
+body {
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.6;
+  background: var(--dxc-canvas);
+  color: #1f2942;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+[data-theme="dark"] body {
+  background: #1a1a1a;
+  color: #e8e8e8;
+}
+
+.dxc-heading,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+th {
+  font-family: 'GT Standard Extended', 'Inter', Arial, Helvetica, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* React Calendar overrides */
+.react-calendar {
+  @apply w-full border-0 font-sans text-base bg-transparent;
+}
+.react-calendar__tile {
+  @apply rounded p-2 text-center;
+  color: #35405f;
+  min-height: 42px;
+}
+.react-calendar__tile--active {
+  @apply rounded;
+  color: #0e1020;
+  background: #dbe7ff;
+}
+.react-calendar__tile--now {
+  @apply font-semibold;
+  background: #f0e8da;
+  color: #2f3a57;
+}
+.react-calendar__tile:enabled:hover {
+  @apply rounded;
+  background: #efe9e1;
+}
+.react-calendar__navigation button {
+  @apply rounded font-medium;
+  min-height: 36px;
+  padding: 0.35rem 0.5rem;
+  color: #3a4768;
+}
+.react-calendar__navigation button:enabled:hover {
+  background: #efe9e1;
+}
+.react-calendar__month-view__weekdays {
+  @apply text-xs font-semibold;
+  color: #7b8762;
+}
+.react-calendar__month-view__weekdays abbr {
+  @apply no-underline;
+}
+.has-event {
+  @apply relative;
+}
+.has-event::after {
+  content: '';
+  @apply absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full;
+  background: #c58c37;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #ece6dd;
+}
+::-webkit-scrollbar-thumb {
+  @apply rounded-full;
+  background: #b9afa2;
+}
